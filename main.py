@@ -28,6 +28,10 @@ def main() -> int:
             file=sys.stderr,
         )
         return 1
+    # Tie-break favours fewer bytes, so require pure ASCII (bytes == chars).
+    if not ENTRY_TEXT.isascii():
+        print("error: entry text must be pure ASCII for the size tie-break", file=sys.stderr)
+        return 1
 
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or os.environ.get("OUT_DIR")
     if not output_dir:
